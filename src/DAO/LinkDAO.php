@@ -95,6 +95,29 @@ class LinkDAO extends DAO
     }
 
     /**
+     * Returns a list of the last links, sorted by id (most recent first).
+     *
+     * @param integer $limit The maximum number.
+     *
+     * @return array A list of the last links.
+     */
+    public function findLastLinks($limit = 15) {
+        $sql = "
+            SELECT * 
+            FROM tl_liens 
+            ORDER BY lien_id DESC
+            LIMIT " . (int)$limit;
+        $result = $this->getDb()->fetchAll($sql);
+
+        $_links = array();
+        foreach ($result as $row) {
+            $linkId          = $row['lien_id'];
+            $_links[$linkId] = $this->buildDomainObject($row);
+        }
+        return $_links;
+    }
+
+    /**
      * Saves a link into the database.
      *
      * @param \Watson\Domain\Link $link The link to save
