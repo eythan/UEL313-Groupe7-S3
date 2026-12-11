@@ -1,5 +1,13 @@
 body { 
     padding-top: 100px; 
+    background-color: #edf5ff ;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body > .container {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 100px);
 }
 
 #logo{
@@ -12,11 +20,52 @@ body {
 	background: url("../images/logo.png") no-repeat center center;
 }
 
+.navbar-toggle {
+    margin-top: 28px;
+}
+
+.navbar{
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.18);
+    background-color: #1e293b;
+}
+
+.navbar-nav > li > a {
+    transition: all 0.3s;
+}
+
+.navbar-inverse .navbar-nav > li > a {
+    color: #cbcbcb;
+}
+
+.navbar-inverse .navbar-nav >.open > a,
+.navbar-inverse .navbar-nav >.open > a:focus,
+.navbar-inverse .navbar-nav > .open > a:hover {
+    background-color: #ffffff1c;
+}
+
+.navbar-inverse .navbar-nav > .active > a,
+.navbar-inverse .navbar-nav > .active > a:focus,
+.navbar-inverse .navbar-nav > .active > a:hover {
+    background-color: #ffffff1c;
+}
+
+ul.dropdown-menu {
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .navbar-nav > li > a {
+        padding-top: 35px;
+        padding-bottom: 35px;
+    }
+}
+
 .footer {
     border-top: 1px solid #ccc;
     padding-top: 10px;
     text-align: center;
-    margin-top: 30px;
+    margin-top: auto;
+    margin-bottom: 10px;
 }
 
 .articleTitle:hover, .articleTitle:focus {
