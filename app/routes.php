@@ -1,7 +1,7 @@
 <?php
 
 // Home page
-$app->get('/', "Watson\Controller\HomeController::indexAction")->bind('home');
+$app->get('/{page}', "Watson\Controller\HomeController::indexAction")->value('page', '1')->assert('page', '\d+')->bind('home');
 
 // RSS
 $app->get('/rss', "Watson\Controller\HomeController::rssAction")->bind('rss');
@@ -10,7 +10,7 @@ $app->get('/rss', "Watson\Controller\HomeController::rssAction")->bind('rss');
 $app->match('/link/{id}', "Watson\Controller\HomeController::linkAction")->bind('link');
 
 // List links with same tag
-$app->match('/tag/{id}', "Watson\Controller\HomeController::tagAction")->bind('tag');
+$app->match('/tag/{id}/{page}', "Watson\Controller\HomeController::tagAction")->value('page', '1')->assert('page', '\d+')->bind('tag');
 
 // Login form
 $app->get('/login', "Watson\Controller\HomeController::loginAction")->bind('login');

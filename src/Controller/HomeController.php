@@ -13,9 +13,22 @@ class HomeController {
      *
      * @param Application $app Silex application
      */
-    public function indexAction(Application $app) {
-        $links = $app['dao.link']->findAll();
-        return $app['twig']->render('index.html.twig', array('links' => $links));
+    public function indexAction($page, Application $app) {
+		$count = $app['dao.link']->countAll();
+		$pageCount = (int) max(1, ceil($count / 15));
+		$basePath = '/';
+		if ($page < 1 || $page > $pageCount) {
+			return $app['twig']->render('error.html.twig', array(
+				'message' => 'This page does not exist.',
+			));
+		}
+		$links = $app['dao.link']->findPage($page);
+        return $app['twig']->render('index.html.twig', array(
+			'links' => $links,
+			'page' => (int) $page,
+			'pageCount' => $pageCount,
+			'basePath' => $basePath,
+		));
     }
 
     /**
@@ -58,13 +71,23 @@ class HomeController {
      * @param Request $request Incoming request
      * @param Application $app Silex application
      */
-    public function tagAction($id, Request $request, Application $app) {
-        $links = $app['dao.link']->findAllByTag($id);
+    public function tagAction($id, $page, Request $request, Application $app) {
         $tag   = $app['dao.tag']->findTagName($id);
-
+		$count = $app['dao.link']->countAllTagged($id);
+		$pageCount = (int) max(1, ceil($count / 15));
+		$basePath = '/tag/'.$id.'/';
+		if ($page < 1 || $page > $pageCount) {
+			return $app['twig']->render('error.html.twig', array(
+				'message' => 'This page does not exist.',
+			));
+		}
+		$links = $app['dao.link']->findPageByTag($id, $page);
         return $app['twig']->render('result_tag.html.twig', array(
             'links' => $links,
-            'tag'   => $tag
+            'tag'   => $tag,
+			'page' => (int) $page,
+			'pageCount' => $pageCount,
+			'basePath' => $basePath,
         ));
     }
 

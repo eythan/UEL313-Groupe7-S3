@@ -1,0 +1,17 @@
+{% if pageCount > 1 %}
+	<div>
+		{% if page > 1 %}
+			<a href="{{basePath ~ (page - 1)}}"><</a>
+		{% endif %}
+		{% for i in max(1,page - 3)..min(page + 3,pageCount) %}
+			{% if i == page %}
+				<strong><a href="{{basePath ~ i}}">{{i}}</a></strong>
+			{% else %}
+				<a href="{{basePath ~ i}}">{{i}}</a>
+			{% endif %}
+		{% endfor %}
+		{% if page < pageCount %}
+			<a href="{{basePath ~ (page + 1)}}">></a>
+		{% endif %}
+	</div>
+{% endif %}

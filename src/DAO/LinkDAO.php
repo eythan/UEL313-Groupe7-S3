@@ -45,6 +45,31 @@ class LinkDAO extends DAO
         }
         return $_links;
     }
+	
+	/**
+     * Return a page of links, sorted by date (most recent first).
+     *
+     * @return array A page links.
+     */
+    public function findPage($pageNumber) {
+        $sql = "
+            SELECT * 
+            FROM tl_liens 
+            ORDER BY lien_id DESC
+			LIMIT 15
+			OFFSET ?
+        ";
+		$offset = ($pageNumber - 1) * 15;
+        $result = $this->getDb()->fetchAll($sql, array($offset), array(\PDO::PARAM_INT));
+
+        // Convert query result to an array of domain objects
+        $_links = array();
+        foreach ($result as $row) {
+            $linkId          = $row['lien_id'];
+            $_links[$linkId] = $this->buildDomainObject($row);
+        }
+        return $_links;
+    }
 
     /**
      * Returns a link matching the supplied id.
@@ -93,6 +118,34 @@ class LinkDAO extends DAO
         }
         return $_links;
     }
+	
+	/**
+     * Return a page of links matching the supplied tag id.
+	 *
+     * @return array A page links.
+     */
+    public function findPageByTag($tag, $pageNumber) {
+        $sql = "
+            SELECT tl_liens.* 
+            FROM tl_liens
+			INNER JOIN tl_tags_liens
+                ON tl_tags_liens.lien_id = tl_liens.lien_id
+            WHERE tl_tags_liens.tag_id = ?
+            ORDER BY tl_liens.lien_id DESC
+			LIMIT 15
+			OFFSET ?
+        ";
+		$offset = ($pageNumber - 1) * 15;
+        $result = $this->getDb()->fetchAll($sql, array($tag, $offset), array(\PDO::PARAM_INT, \PDO::PARAM_INT));
+
+        // Convert query result to an array of domain objects
+        $_links = array();
+        foreach ($result as $row) {
+            $linkId          = $row['lien_id'];
+            $_links[$linkId] = $this->buildDomainObject($row);
+        }
+        return $_links;
+    }
 
     /**
      * Returns a list of the last links, sorted by id (most recent first).
@@ -116,6 +169,27 @@ class LinkDAO extends DAO
         }
         return $_links;
     }
+	
+	public function countAll() {
+		$sql = "
+			SELECT COUNT(*)
+			FROM tl_liens
+		";
+		$result = $this->getDb()->fetchColumn($sql);
+		return (int) $result;
+	}
+	
+	public function countAllTagged($tag) {
+		$sql = "
+			SELECT COUNT(*)
+			FROM tl_liens
+			INNER JOIN tl_tags_liens
+                ON tl_tags_liens.lien_id = tl_liens.lien_id
+			WHERE tl_tags_liens.tag_id = ?
+		";
+		$result = $this->getDb()->fetchColumn($sql, array($tag));
+		return (int) $result;
+	}
 
     /**
      * Saves a link into the database.
