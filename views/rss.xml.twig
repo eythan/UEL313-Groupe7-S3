@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>Watson</title>
+        <link>{{ url('home') }}</link>
+        <description>Derniers liens</description>
+        <atom:link href="{{ url('rss') }}" rel="self" type="application/rss+xml" />
+        {% for link in links %}
+            <item>
+                <title>{{ link.title }}</title>
+                <link>{{ url('link', { 'id': link.id }) }}</link>
+                <guid>{{ url('link', { 'id': link.id }) }}</guid>
+                <description>{{ link.desc }}</description>
+            </item>
+        {% endfor %}
+    </channel>
+</rss>
