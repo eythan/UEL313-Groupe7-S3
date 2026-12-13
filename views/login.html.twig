@@ -3,29 +3,47 @@
 {% block title %}User authentication{% endblock %}
 
 {% block content %}
-<h2 class="text-center">{{ block('title') }}</h2>
+{# <h2 class="text-center">{{ block('title') }}</h2> #}
 {% if error %}
 <div class="alert alert-danger">
     <strong>Login failed!</strong> {{ error }}
 </div>
 {% endif %}
-<div class="well">
-    <form class="form-signin form-horizontal" role="form" action="{{ path('login_check') }}" method="post">
-        <div class="form-group">
-            <div class="col-sm-6 col-sm-offset-3 col-md-4 col-md-offset-4">
-            <input type="text" name="_username" value="{{ last_username }}" class="form-control" placeholder="Enter your username" required autofocus>
-            </div>
+<div class="row">
+    <div class="col-sm-6 col-sm-offset-3 col-md-6 col-md-offset-3">
+        <div class="panel panel-default">
+           <div class="panel-heading">
+                <div class="heading-flex">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round">
+                        <path d="M7 10V7a5 5 0 0 1 10 0v3" />
+                        <circle cx="12" cy="16" r="1" />
+                        <rect x="3" y="10" width="18" height="12" rx="2" />
+                    </svg>
+                    <h2 class="panel-title text-center">{{ block('title') }}</h2>
+                </div> 
+           </div>
+           <div class="panel-body">
+                <form class="form-signin form-horizontal" role="form" action="{{ path('login_check') }}" method="post">
+                    <div class="form-group">
+                        <div class="col-xs-12">
+                            <label for="username">Username :</label>
+                            <input type="text" name="_username" id="username" value="{{ last_username }}" class="form-control" placeholder="Enter your username" required autofocus>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-xs-12 ">
+                            <label for="username">Password :</label>
+                            <input type="password" name="_password" id="password" class="form-control" placeholder="Enter your password" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-xs-12 ">
+                            <button type="submit" class="btn btn-default btn-primary"><span class="glyphicon glyphicon-log-in"></span> Login</button>
+                        </div>
+                    </div>
+                </form>
+           </div>
         </div>
-        <div class="form-group">
-            <div class="col-sm-6 col-sm-offset-3 col-md-4 col-md-offset-4">
-                <input type="password" name="_password" class="form-control" placeholder="Enter your password" required>
-            </div>
-        </div>
-        <div class="form-group">
-            <div class="col-sm-6 col-sm-offset-3 col-md-4 col-md-offset-4">
-                <button type="submit" class="btn btn-default btn-primary"><span class="glyphicon glyphicon-log-in"></span> Login</button>
-            </div>
-        </div>
-    </form>
+    </div>
 </div>
 {% endblock %}

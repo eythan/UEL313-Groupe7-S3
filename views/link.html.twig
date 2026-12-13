@@ -3,7 +3,10 @@
 {% block title %}{{ link.title }}{% endblock %}
 
 {% block content %}
-<p>
+<div class="link-details">
+{% include "link_card_html.twig" %}
+</div>
+{# <p>
     <h2>{{ link.title }}</h2>
     <p>{{ link.desc }}</p>
     <a href="{{ link.url }}" title="" target="_blank">Open ></a>
@@ -14,5 +17,5 @@
     		{{ tag.title }}
     	</a>
     {% endfor %}
-</p>
+</p> #}
 {% endblock %}

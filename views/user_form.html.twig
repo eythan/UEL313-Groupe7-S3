@@ -4,7 +4,7 @@
 {% block title %}{{ title }}{% endblock %}
 
 {% block content %}
-<h2 class="text-center">{{ block('title') }}</h2>
+{# <h2 class="text-center">{{ block('title') }}</h2> #}
 {% for flashMessage in app.session.flashbag.get('success') %}
 <div class="alert alert-success">
     {{ flashMessage }}
@@ -16,13 +16,23 @@
 </div>
 {% endif %}
 
-<div class="well">
+<div class="row">
+    <div class="col-sm-6 col-sm-offset-3 col-md-6 col-md-offset-3">
+        <div class="panel panel-default">
+           <div class="panel-heading">
+                <div class="heading-flex">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    <h2 class="panel-title text-center">{{ block('title') }}</h2>
+                </div> 
+           </div>
+           <div class="panel-body">
 {{ form_start(userForm, { 'attr': {'class': 'form-horizontal'} }) }}
     <div class="form-group">
-        {{ form_label(userForm.username, null, { 'label_attr':  {
-            'class': 'col-sm-5 control-label'
-        }}) }}
-        <div class="col-sm-4">
+        <div class="col-xs-12">
+            {{ form_label(userForm.username) }}
             {{ form_errors(userForm.username) }}
             {{ form_widget(userForm.username, { 'attr':  {
                 'class': 'form-control'
@@ -30,20 +40,16 @@
         </div>
     </div>
     <div class="form-group">
-        {{ form_label(userForm.password.first, null, { 'label_attr':  {
-            'class': 'col-sm-5 control-label'
-        }}) }}
-        <div class="col-sm-4">
+        <div class="col-xs-12">
+            {{ form_label(userForm.password.first) }}
             {{ form_widget(userForm.password.first, { 'attr':  {
                 'class': 'form-control'
             }}) }}
         </div>
     </div>
     <div class="form-group">
-        {{ form_label(userForm.password.second, null, { 'label_attr':  {
-            'class': 'col-sm-5 control-label'
-        }}) }}
-        <div class="col-sm-4">
+        <div class="col-xs-12">
+            {{ form_label(userForm.password.second) }}
             {{ form_widget(userForm.password.second, { 'attr':  {
                 'class': 'form-control'
             }}) }}
@@ -51,10 +57,13 @@
     </div>
    
     <div class="form-group">
-        <div class="col-sm-offset-5 col-sm-3">
+        <div class="col-xs-12 ">
             <input type="submit" class="btn btn-primary" value="Save" />
         </div>
     </div>
 {{ form_end(userForm) }}
+           </div>
+        </div>
+    </div>
 </div>
 {% endblock %}
