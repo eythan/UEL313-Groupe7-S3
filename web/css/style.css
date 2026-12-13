@@ -308,6 +308,64 @@ ul.dropdown-menu {
 
 /* Page admin */
 
+/* Bouton RSS */
+
+.btn-rss {
+    background-color: #337ab7;
+    border: 1px solid #337ab7;
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-weight: 500;
+    box-shadow: 0 2px 6px rgba(51, 122, 183, 0.25);
+    transition: all 0.25s ease;
+}
+
+.btn-rss:hover {
+    background-color: #286090;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Bouton RSS */
+
+/* Pagination */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 25px 0 15px 0;
+}
+
+.pagination a {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #cbd5e1;
+    background-color: #fff;
+    color: #1e293b;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.pagination a:hover {
+    background-color: #EEF6FF;
+    border-color: #337ab7;
+    color: #337ab7;
+}
+
+.pagination strong a {
+    background-color: #337ab7;
+    border-color: #337ab7;
+    color: #fff;
+}
+
+/* Pagination */
+
 .articleTitle:hover, .articleTitle:focus {
     text-decoration: none;
 }
